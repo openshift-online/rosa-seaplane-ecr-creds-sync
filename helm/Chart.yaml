@@ -2,7 +2,7 @@ apiVersion: v2
 name: ecr-creds-sync
 description: ECR credentials sync controller for Management Cluster — keeps HCP pull-secrets fresh using EKS Pod Identity
 type: application
-version: 0.1.0
+version: 0.2.0
 appVersion: "f34824f"
 keywords:
   - ecr

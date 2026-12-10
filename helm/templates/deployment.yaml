@@ -1,5 +1,5 @@
-{{- $registry := .Values.ecrCredsSync.image.registry -}}
-{{- $repository := .Values.ecrCredsSync.image.repository -}}
+{{- $registry := .Values.image.registry -}}
+{{- $repository := .Values.image.repository -}}
 {{- if not $registry -}}
 {{- if .Values.global.image_registry_account_id -}}
 {{- $registry = printf "%s.dkr.ecr.us-east-1.amazonaws.com" .Values.global.image_registry_account_id -}}
@@ -8,7 +8,7 @@
 {{- $repository = "redhat-user-workloads/rosa-tenant/rosa-seaplane-ecr-creds-sync" -}}
 {{- end -}}
 {{- end -}}
-{{- if .Values.ecrCredsSync.enabled }}
+{{- if .Values.enabled }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,17 +31,17 @@ spec:
         effect: NoSchedule
       containers:
       - name: controller
-        image: "{{ $registry }}/{{ $repository }}:{{ .Values.ecrCredsSync.image.tag }}"
-        imagePullPolicy: {{ .Values.ecrCredsSync.image.pullPolicy }}
+        image: "{{ $registry }}/{{ $repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
         args:
-        - --ecr-repository={{ .Values.ecrCredsSync.ecrRepository }}
-        - --refresh-after={{ .Values.ecrCredsSync.refreshAfter }}
-        {{- if .Values.ecrCredsSync.sourceSecrets }}
-        - --source-secrets={{ .Values.ecrCredsSync.sourceSecrets }}
+        - --ecr-repository={{ .Values.ecrRepository }}
+        - --refresh-after={{ .Values.refreshAfter }}
+        {{- if .Values.sourceSecrets }}
+        - --source-secrets={{ .Values.sourceSecrets }}
         {{- end }}
         env:
         - name: AWS_REGION
-          value: {{ .Values.ecrCredsSync.awsRegion | quote }}
+          value: {{ .Values.awsRegion | quote }}
         ports:
         - name: health
           containerPort: 8081
@@ -56,9 +56,9 @@ spec:
             port: health
         resources:
           requests:
-            cpu: {{ .Values.ecrCredsSync.resources.requests.cpu }}
-            memory: {{ .Values.ecrCredsSync.resources.requests.memory }}
+            cpu: {{ .Values.resources.requests.cpu }}
+            memory: {{ .Values.resources.requests.memory }}
           limits:
-            cpu: {{ .Values.ecrCredsSync.resources.limits.cpu }}
-            memory: {{ .Values.ecrCredsSync.resources.limits.memory }}
+            cpu: {{ .Values.resources.limits.cpu }}
+            memory: {{ .Values.resources.limits.memory }}
 {{- end }}
