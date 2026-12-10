@@ -1,48 +1,47 @@
-ecrCredsSync:
-  # enabled controls whether the controller and its RBAC are deployed.
-  enabled: false
+# enabled controls whether the controller and its RBAC are deployed.
+enabled: false
 
-  # Container image — pinned to a Konflux-built commit SHA.
-  # Mintmaker bumps this automatically when a new image is published.
-  image:
-    # Set a registry to use an explicit registry host. Empty derives the registry from
-    # global.image_registry_account_id (ECR); falls back to quay.io when that is also unset.
-    # NOTE: when relying on the automatic quay.io fallback, the deployment template
-    # substitutes the full Konflux org path (redhat-user-workloads/rosa-tenant/rosa-seaplane-ecr-creds-sync)
-    # as the repository. Setting registry: "quay.io" explicitly bypasses this substitution
-    # and would produce an invalid reference — use the full org as the registry value instead:
-    # registry: "quay.io/redhat-user-workloads/rosa-tenant"
-    registry: ""
-    # renovate: datasource=docker depName=quay.io/redhat-user-workloads/rosa-tenant/rosa-seaplane-ecr-creds-sync
-    repository: rosa-seaplane-ecr-creds-sync
-    tag: "f34824f"
-    pullPolicy: IfNotPresent
+# Container image — pinned to a Konflux-built commit SHA.
+# Mintmaker bumps this automatically when a new image is published.
+image:
+  # Set a registry to use an explicit registry host. Empty derives the registry from
+  # global.image_registry_account_id (ECR); falls back to quay.io when that is also unset.
+  # NOTE: when relying on the automatic quay.io fallback, the deployment template
+  # substitutes the full Konflux org path (redhat-user-workloads/rosa-tenant/rosa-seaplane-ecr-creds-sync)
+  # as the repository. Setting registry: "quay.io" explicitly bypasses this substitution
+  # and would produce an invalid reference — use the full org as the registry value instead:
+  # registry: "quay.io/redhat-user-workloads/rosa-tenant"
+  registry: ""
+  # renovate: datasource=docker depName=quay.io/redhat-user-workloads/rosa-tenant/rosa-seaplane-ecr-creds-sync
+  repository: rosa-seaplane-ecr-creds-sync
+  tag: "f34824f"
+  pullPolicy: IfNotPresent
 
-  # ECR repository URI used to obtain the authorization token.
-  # Format: <account>.dkr.ecr.<region>.amazonaws.com/<repository>
-  ecrRepository: ""
+# ECR repository URI used to obtain the authorization token.
+# Format: <account>.dkr.ecr.<region>.amazonaws.com/<repository>
+ecrRepository: ""
 
-  # AWS region of the ECR registry.
-  awsRegion: ""
+# AWS region of the ECR registry.
+awsRegion: ""
 
-  # How often the ECR authorization token is refreshed (ECR tokens are valid
-  # for 12 hours; default refresh of 2h provides a comfortable safety margin).
-  refreshAfter: "2h"
+# How often the ECR authorization token is refreshed (ECR tokens are valid
+# for 12 hours; default refresh of 2h provides a comfortable safety margin).
+refreshAfter: "2h"
 
-  # Comma-separated list of Secret names in each HCP namespace to merge into
-  # the pull-secret before writing ECR credentials. Set to the name used by
-  # ECR_MIRROR_BASE_SECRET_NAME on the seaplane-operator (e.g. base-pull-secret)
-  # so ESO and ecr-creds-sync do not overwrite each other.
-  sourceSecrets: ""
+# Comma-separated list of Secret names in each HCP namespace to merge into
+# the pull-secret before writing ECR credentials. Set to the name used by
+# ECR_MIRROR_BASE_SECRET_NAME on the seaplane-operator (e.g. base-pull-secret)
+# so ESO and ecr-creds-sync do not overwrite each other.
+sourceSecrets: ""
 
-  # Resources for the controller container.
-  resources:
-    requests:
-      cpu: 50m
-      memory: 64Mi
-    limits:
-      cpu: 200m
-      memory: 128Mi
+# Resources for the controller container.
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
 
 # Global values injected by the ArgoCD ApplicationSet valuesObject.
 # Not set here — always provided at runtime.
